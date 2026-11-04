@@ -1,0 +1,27 @@
+TTC Subway Delay Analysis (SQL)
+Proves: SQL (SELECT, WHERE, GROUP BY, aggregates) and data cleaning on real public data.
+Data: City of Toronto Open Data, TTC Subway Delay Data, 2025, 47,915 rows.
+
+RESULTS
+
+    - Total delays: 47,915
+    - Station with the most delays: Bloor Station
+    - Station losing the most minutes: Eglinton Station
+    - Worst line by delay count: YU, averaging 7.5 minutes
+    - Worst day of the week: Thursday
+
+HOW IT WORKS
+
+    1. Loaded the raw CSV into SQLite as raw_delays.
+    2. sql/01_clean.sql renames columns and converts minutes to numbers.
+    3. sql/02_analysis.sql answers five questionos with GROUP BY queries.
+
+RUN IT
+
+    1. Download the CSV from open.toronto.ca into data/.
+    2. In DB Browser for SQLite: File -> Import -> Table from CSV, name it raw_delays.
+    3. Run sql/01_clean.sql, then sql/02_analysis.sql.
+
+WHAT I'D DO NEXT
+    
+    A Power BI dashboard on this data, then move the database to Azure.
