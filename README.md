@@ -5,8 +5,8 @@ Data: City of Toronto Open Data, TTC Subway Delay Data, 2025, 47,915 rows.
 RESULTS
 
     - Total delays: 47,915
-    - Station with the most delays: Bloor Station
-    - Station losing the most minutes: Eglinton Station
+    - Station with the most delays: Bloor Station, 1967 delays
+    - Station losing the most minutes: Eglinton Station, 4091 minutes
     - Worst line by delay count: YU, averaging 7.5 minutes
     - Worst day of the week: Thursday
 
