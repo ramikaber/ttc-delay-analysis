@@ -1,31 +1,49 @@
-TTC Subway Delay Analysis (SQL)
-Proves: SQL (SELECT, WHERE, GROUP BY, aggregates) and data cleaning on real public data.
-Data: City of Toronto Open Data, TTC Subway Delay Data, 2025, 47,915 rows.
+# TTC Subway Delay Analysis
 
-Dashboard 
-![TTC delay dashboard](dashboard/dashboard.png)
-Built in Power BI Desktop from the same data. Open dashboard/ttc-delay-dashboard.pbix to explore it. It has delay counts by station, delays by month, and a day-by-hour heatmap, with a filter by subway line.
+**Skills shown:** SQL (SELECT, WHERE, GROUP BY, aggregates), data cleaning, and a Power BI dashboard, all on real public data.
 
-RESULTS
+**Data:** City of Toronto Open Data, TTC Subway Delay Data (2025), 47,915 rows.
 
-    - Total delays: 47,915
-    - Station with the most delays: Bloor Station, 1967 delays
-    - Station losing the most minutes: Eglinton Station, 4091 minutes
-    - Worst line by delay count: YU, averaging 7.5 minutes
-    - Worst day of the week: Thursday
+## Dashboard
 
-HOW IT WORKS
+![TTC Subway Delays 2025 dashboard](dashboard/dashboard.png)
 
-    1. Loaded the raw CSV into SQLite as raw_delays.
-    2. sql/01_clean.sql renames columns and converts minutes to numbers.
-    3. sql/02_analysis.sql answers five questionos with GROUP BY queries.
+Built in Power BI from the cleaned SQLite table. It has 3 KPI cards, a top-10 stations bar chart, a delays-by-month line chart, a day-by-hour heatmap, and a subway line filter. The file is `dashboard/ttc-delay-dashboard.pbix`.
 
-RUN IT
+## What I found (dashboard)
 
-    1. Download the CSV from open.toronto.ca into data/.
-    2. In DB Browser for SQLite: File -> Import -> Table from CSV, name it raw_delays.
-    3. Run sql/01_clean.sql, then sql/02_analysis.sql.
+The dashboard keeps only delays of 1 minute or more on the subway lines YU, BD and SHP.
 
-WHAT I'D DO NEXT
-    
-    Move the data to Azure, then add a somple prediction model.
+- **16,548 delays** cost riders **126,575 minutes** in 2025, an average of 7.65 minutes each.
+- **Rush hours are the worst.** Delays peak at 5 pm (1,085) and 8 am (1,074), with another high at 6 am (1,050). The quietest hours are 3 and 4 am.
+- **Wednesday and Thursday tie for the worst day** (2,611 each). Sunday is the quietest (1,771).
+- **Kipling Station had the most delays (631)**, followed by Kennedy BD (577) and Bloor (537).
+- **Line 1 (YU) had 9,038 delays versus 6,854 for Line 2 (BD)**, about 32% more.
+- **Monthly counts fall sharply after September**: 1,361 in September, 704 in October, 842 in December. I have not checked why, so I can't say whether it is a real improvement or a gap in how the data was recorded.
+
+## SQL results (all 47,915 records)
+
+These come from `sql/02_analysis.sql` and count every record in the file, so the totals are larger than the dashboard's.
+
+- Total records: 47,915
+- Station with the most delays: Bloor Station, 1,967 delays
+- Station losing the most minutes: Eglinton Station, 4,091 minutes
+- Worst line by delay count: YU, averaging 7.5 minutes per delay
+- Worst day of the week: Thursday
+
+## How it works
+
+1. Loaded the raw CSV into SQLite as `raw_delays`.
+2. `sql/01_clean.sql` renames columns and converts minutes to numbers.
+3. `sql/02_analysis.sql` answers five questions with GROUP BY queries.
+4. Power BI reads the cleaned table. In Power Query I kept only delays of 1 minute or more, and only the YU, BD and SHP lines.
+
+## Run it
+
+1. Download the CSV from open.toronto.ca into `data/`.
+2. In DB Browser for SQLite: File -> Import -> Table from CSV, and name it `raw_delays`.
+3. Run `sql/01_clean.sql`, then `sql/02_analysis.sql`.
+
+## What I'd do next
+
+Move the data to Azure, then add a simple prediction model.
