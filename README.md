@@ -2,6 +2,10 @@ TTC Subway Delay Analysis (SQL)
 Proves: SQL (SELECT, WHERE, GROUP BY, aggregates) and data cleaning on real public data.
 Data: City of Toronto Open Data, TTC Subway Delay Data, 2025, 47,915 rows.
 
+Dashboard 
+![TTC delay dashboard](dashboard/dashboard.png)
+Built in Power BI Desktop from the same data. Open dashboard/ttc-delay-dashboard.pbix to explore it. It has delay counts by station, delays by month, and a day-by-hour heatmap, with a filter by subway line.
+
 RESULTS
 
     - Total delays: 47,915
@@ -24,4 +28,4 @@ RUN IT
 
 WHAT I'D DO NEXT
     
-    A Power BI dashboard on this data, then move the database to Azure.
+    Move the data to Azure, then add a somple prediction model.
