@@ -1,6 +1,6 @@
 # TTC Subway Delay Analysis
 
-**Skills shown:** SQL (SELECT, WHERE, GROUP BY, aggregates), data cleaning, and a Power BI dashboard, all on real public data.
+**Skills shown:** SQL (SQLite and T-SQL on Azure SQL Database), data cleaning, and a Power BI dashboard, all on real public data.
 
 **Data:** City of Toronto Open Data, TTC Subway Delay Data (2025), 47,915 rows.
 
@@ -44,6 +44,24 @@ These come from `sql/02_analysis.sql` and count every record in the file, so the
 2. In DB Browser for SQLite: File -> Import -> Table from CSV, and name it `raw_delays`.
 3. Run `sql/01_clean.sql`, then `sql/02_analysis.sql`.
 
+## Azure SQL Database
+
+I moved the data from a local SQLite file into an **Azure SQL Database** (free serverless tier) and pointed a copy of the Power BI dashboard at it.
+
+- Loaded all 47,915 records into Azure SQL with the SSMS Import Flat File wizard.
+- Rewrote the 5 SQLite analysis queries in **T-SQL**: `TOP` instead of `LIMIT`, and `CAST` to `FLOAT` so averages keep their decimals.
+- Checked the Azure results against the dashboard. Both give the same figures: **16,548 delays, 126,575 minutes lost, 7.65 minute average** (lines YU, BD and SHP, delays of 1+ minutes).
+- Changed the Power BI source from the CSV to the Azure SQL table by editing the Power Query source step. All the later steps stayed the same.
+
+| File | What it does |
+|---|---|
+| `sql/azure/01_clean_tsql.sql` | Builds the clean `dbo.delays` table from the raw import |
+| `sql/azure/02_analysis_tsql.sql` | The 5 analysis queries plus the reconciliation check |
+
+![Dashboard reading from Azure SQL](dashboard/dashboard-azure.png)
+
+The server name and login are not in this repo.
+
 ## What I'd do next
 
-Move the data to Azure, then add a simple prediction model.
+Add a simple prediction model.
