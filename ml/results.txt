@@ -1,0 +1,3 @@
+Baseline (always predict the majority class): accuracy 0.439, ROC AUC 0.500
+Logistic regression: accuracy 0.585, ROC AUC 0.634
+Random forest: accuracy 0.579, ROC AUC 0.641

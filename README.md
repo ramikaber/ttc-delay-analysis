@@ -65,3 +65,30 @@ The server name and login are not in this repo.
 ## What I'd do next
 
 Add a simple prediction model.
+
+
+## Machine learning: predicting long delays
+
+**Question:** given when and where a delay is reported, can we predict whether it will be a long one (5+ minutes)?
+
+- Data: the same 16,548 delays on lines 1, 2 and 4 (1+ minute) used in the dashboard
+- Features: hour, month, day of week, line, direction, station (top 40, rest grouped as OTHER). The delay code is left out on purpose because it is the cause, only known after the event
+- Split by time, not at random: trained on the first 80% of the incidents, tested on the most recent 20% (3,310 delays)
+- Models: logistic regression and a random forest, compared with a baseline that always guesses the majority class
+
+| Model | Accuracy | ROC AUC |
+|---|---|---|
+| Baseline (majority class) | 0.439 | 0.500 |
+| Logistic regression | 0.585 | 0.634 |
+| Random forest | 0.579 | 0.641 |
+
+**Result:** both models beat the baseline, but only modestly (ROC AUC about 0.64). When and where a delay happens tells you a little about how long it will last, not a lot. The cause (the delay code) probably matters more.
+
+![ROC curve](ml/roc_curve.png)
+
+**Run it:**
+```
+pip install -r requirements.txt
+python ml/train_model.py
+```
+**What I'd do next:** add the delay code as a feature to see how much it helps, and try predicting minutes lost instead of long vs short.
