@@ -1,8 +1,8 @@
 # TTC Subway Delay Analysis
 
-**Skills shown:** SQL (SQLite and T-SQL on Azure SQL Database), data cleaning, and a Power BI dashboard, all on real public data.
+**Skills shown:** SQL (SQLite and T-SQL on Azure SQL Database), data cleaning, a Power BI dashboard, and a small machine learning model in Python (scikit-learn), all on real public data.
 
-**Data:** City of Toronto Open Data, TTC Subway Delay Data (2025), 47,915 rows.
+**Data:** City of Toronto Open Data, TTC Subway Delay Data (file named 2025, but the records run from January 2025 to September 2026), 47,915 rows.
 
 ## Dashboard
 
@@ -14,12 +14,12 @@ Built in Power BI from the cleaned SQLite table. It has 3 KPI cards, a top-10 st
 
 The dashboard keeps only delays of 1 minute or more on the subway lines YU, BD and SHP.
 
-- **16,548 delays** cost riders **126,575 minutes** in 2025, an average of 7.65 minutes each.
+- **16,548 delays** cost riders **126,575 minutes** between January 2025 and September 2026, an average of 7.65 minutes each.
 - **Rush hours are the worst.** Delays peak at 5 pm (1,085) and 8 am (1,074), with another high at 6 am (1,050). The quietest hours are 3 and 4 am.
 - **Wednesday and Thursday tie for the worst day** (2,611 each). Sunday is the quietest (1,771).
 - **Kipling Station had the most delays (631)**, followed by Kennedy BD (577) and Bloor (537).
 - **Line 1 (YU) had 9,038 delays versus 6,854 for Line 2 (BD)**, about 32% more.
-- **Monthly counts fall sharply after September**: 1,361 in September, 704 in October, 842 in December. I have not checked why, so I can't say whether it is a real improvement or a gap in how the data was recorded.
+- **Monthly counts dipped in late 2025**: 1,361 in September, 704 in October, 842 in December, then 993 in January 2026. I have not checked why, so I can't say whether the dip is a real improvement or a gap in how the data was recorded.
 
 ## SQL results (all 47,915 records)
 
@@ -61,10 +61,6 @@ I moved the data from a local SQLite file into an **Azure SQL Database** (free s
 ![Dashboard reading from Azure SQL](dashboard/dashboard-azure.png)
 
 The server name and login are not in this repo.
-
-## What I'd do next
-
-Add a simple prediction model.
 
 
 ## Machine learning: predicting long delays
