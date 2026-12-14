@@ -88,3 +88,12 @@ pip install -r requirements.txt
 python ml/train_model.py
 ```
 **What I'd do next:** add the delay code as a feature to see how much it helps, and try predicting minutes lost instead of long vs short.
+
+## Excel summary workbook
+
+To show the same results in a format business teams use, I rebuilt them in Excel: `excel/ttc-delays-excel.xlsx`.
+
+- **Data sheet:** the same 16,548 delays (lines YU, BD and SHP, 1+ minutes) used in the dashboard, plus three formula columns: month, line name (**VLOOKUP** into a small Lines table) and a flag for delays of 5+ minutes (**IF**).
+- **3 PivotTables:** delays by station, by hour of day (with a PivotChart), and by line and delay length.
+- **Findings:** Kipling Station had the most delays (631). Delays peak at 5 pm (1,085) and 8 am (1,074). Line 1 had 9,038 delays, Line 2 had 6,854 and Line 4 had 656. 8,496 of the 16,548 delays (51%) lasted 5 minutes or more.
+- The totals match the SQL and Power BI results.
